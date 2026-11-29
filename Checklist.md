@@ -29,8 +29,7 @@
 
 ## Team Structure
 
-> Who takes which part: **Cindy** · **Divine**
-> Write names here and in the README.
+> Who takes which part: part1: Cindy · part2: Divine
 
 ### Cindy — Stories, Scenes & Publishing
 
