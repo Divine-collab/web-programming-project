@@ -1,13 +1,38 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
+// Prisma Client generator
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
 }
 
+// SQLite database
 datasource db {
   provider = "sqlite"
+}
+
+// A story contains multiple scenes and designates one starting scene.
+model Story {
+  id           Int     @id @default(autoincrement())
+  title        String
+  summary      String?
+  published    Boolean @default(false)
+  startSceneId Int?    @unique
+
+  scenes     Scene[] @relation("StoryScenes")
+  startScene Scene?  @relation("StoryStartScene", fields: [startSceneId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// A scene belongs to one story.
+model Scene {
+  id       Int     @id @default(autoincrement())
+  title    String
+  body     String
+  isEnding Boolean @default(false)
+
+  storyId Int
+  story   Story @relation("StoryScenes", fields: [storyId], references: [id], onDelete: Cascade)
+
+  startingFor Story? @relation("StoryStartScene")
 }
