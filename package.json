@@ -1,15 +1,14 @@
 {
-  "name": "web-programming",
+  "name": "interactive-fiction",
   "version": "1.0.0",
-  "description": "",
+  "description": "Interactive Fiction - Web Programming 2",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup": "prisma7 generate && prisma7 migrate deploy",
+    "start": "node index.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
     "@prisma/client": "^7.10.1",
@@ -17,6 +16,7 @@
   },
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",
+    "@types/node": "^26.6.11",
     "dotenv": "^18.0.10"
   }
 }
