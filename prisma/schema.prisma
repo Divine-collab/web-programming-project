@@ -22,6 +22,8 @@ model Story {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  playthroughs Playthrough[]
 }
 
 // A scene belongs to one story.
@@ -35,4 +37,31 @@ model Scene {
   story   Story @relation("StoryScenes", fields: [storyId], references: [id], onDelete: Cascade)
 
   startingFor Story? @relation("StoryStartScene")
+
+  outgoingChoices Choice[] @relation("OutgoingChoices")
+  incomingChoices Choice[] @relation("IncomingChoices")
+
+  playthroughs Playthrough[]
+}
+
+model Choice {
+  id          Int    @id @default(autoincrement())
+  label       String
+  fromSceneId Int
+  toSceneId   Int
+
+  fromScene Scene @relation("OutgoingChoices", fields: [fromSceneId], references: [id], onDelete: Cascade)
+  toScene   Scene @relation("IncomingChoices", fields: [toSceneId], references: [id], onDelete: Cascade)
+}
+
+model Playthrough {
+  id             Int @id @default(autoincrement())
+  storyId        Int
+  currentSceneId Int
+
+  story        Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  currentScene Scene @relation(fields: [currentSceneId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
