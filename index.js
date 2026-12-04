@@ -2,11 +2,13 @@ import "dotenv/config";
 import express from "express";
 import { prisma } from "./db.js";
 import choicesRouter from "./routes/choices.js";
+import playthroughsRouter from "./routes/playthroughs.js";
 
 const app = express();
 
 app.use(express.json());
 app.use("/api", choicesRouter);
+app.use("/api", playthroughsRouter);
 
 // Health-check endpoint
 app.get("/api/health", async (req, res, next) => {
