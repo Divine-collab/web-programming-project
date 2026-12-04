@@ -1,4 +1,3 @@
-
 # Interactive Fiction
 
 Web Programming 2 - Assessed Project
@@ -80,31 +79,31 @@ flowchart TD
 
 - [X] Read the subject and divide the work
 - [X] Create project checklist
-- [ ] Set up Node.js and Express
-- [ ] Configure Prisma 7 and SQLite
-- [ ] Decide how to store the starting scene
-- [ ] Create models and migrations
+- [X] Set up Node.js and Express
+- [X] Configure Prisma 7 and SQLite
+- [X] Decide how to store the starting scene
+- [X] Create models and migrations
 
 ### Level 10
 
-- [ ] Working installation and setup
-- [ ] Story list API
-- [ ] Story list page
-- [ ] Create story form
+- [X] Working installation and setup
+- [X] Story list API
+- [X] Story list page
+- [X] Create story form
 
 ### Level 13
 
-- [ ] Story and scene CRUD
-- [ ] Choice creation and deletion
-- [ ] Story and scene editors
-- [ ] Basic player
+- [X] Story and scene CRUD
+- [X] Choice creation and deletion
+- [X] Story and scene editors
+- [X] Basic player
 - [ ] Input validation
 - [ ] HTTP status codes and error handling
 - [ ] Loading, success and error states
 
 ### Level 16
 
-- [ ] Playthrough stored in the database
+- [X] Playthrough stored in the database
 - [ ] Cross-story choice validation
 - [ ] Illegal move validation
 - [ ] Handle scene deletion
