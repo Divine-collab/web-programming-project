@@ -1,14 +1,24 @@
+
 import "dotenv/config";
 import express from "express";
 import { prisma } from "./db.js";
+
 import storyRoutes from "./routes/storyRoutes.js";
 import sceneRoutes from "./routes/sceneRoutes.js";
+import choicesRouter from "./routes/choices.js";
+import playthroughsRouter from "./routes/playthroughs.js";
 
 const app = express();
 
 app.use(express.json());
+
+// Story and Scene routes (Cindy)
 app.use("/api/stories", storyRoutes);
 app.use("/api/scenes", sceneRoutes);
+
+// Choice and Playthrough routes (Divine)
+app.use("/api", choicesRouter);
+app.use("/api", playthroughsRouter);
 
 // Health-check endpoint
 app.get("/api/health", async (req, res, next) => {
