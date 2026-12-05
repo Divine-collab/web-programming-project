@@ -92,13 +92,13 @@ When a task is completed:
 
 **Tasks**
 
-- [ ] Create a public GitHub repo and add both people as collaborators.
-- [ ] Run `npm init`; install `express`, `prisma`, `@prisma/client`, and `@prisma/adapter-better-sqlite3`.
-- [ ] Configure Prisma 7 consistently:
+- [x] Create a public GitHub repo and add both people as collaborators.
+- [x] Run `npm init`; install `express`, `prisma`, `@prisma/client`, and `@prisma/adapter-better-sqlite3`.
+- [x] Configure Prisma 7 consistently:
   - `prisma/schema.prisma` — provider, no URL
   - `prisma.config.mjs` — datasource URL
   - `db.js` — driver adapter
-- [ ] Add scripts in `package.json`: `setup`, `start`, and `test`.
+- [x] Add scripts in `package.json`: `setup`, `start`, and `test`.
 - [ ] Decide the start-scene model (`startSceneId` on Story or `isStart` on Scene) and write down why.
 - [ ] Agree on JSON shapes and the error format `{ error, details }`.
 - [ ] Create the folder structure: `routes/`, `public/` (ES modules), and `tests/`.

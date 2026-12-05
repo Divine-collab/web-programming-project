@@ -1,10 +1,14 @@
 import "dotenv/config";
 import express from "express";
 import { prisma } from "./db.js";
+import storyRoutes from "./routes/storyRoutes.js";
+import sceneRoutes from "./routes/sceneRoutes.js";
 
 const app = express();
 
 app.use(express.json());
+app.use("/api/stories", storyRoutes);
+app.use("/api/scenes", sceneRoutes);
 
 // Health-check endpoint
 app.get("/api/health", async (req, res, next) => {
@@ -31,8 +35,27 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
   console.error(error);
 
-  res.status(500).json({
-    error: "Internal server error",
+  // Prisma error handling
+  if (error.code === "P2002") {
+    return res.status(409).json({
+      error: "A record with this value already exists.",
+    });
+  }
+
+  if (error.code === "P2025") {
+    return res.status(404).json({
+      error: "Record not found.",
+    });
+  }
+
+  // Application error handling
+  const status = error.status || 500;
+
+  res.status(status).json({
+    error:
+      status === 500
+        ? "Internal server error"
+        : error.message,
   });
 });
 
