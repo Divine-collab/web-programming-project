@@ -4,7 +4,7 @@ import { prisma } from "../db.js";
 const router = express.Router();
 
 // Retrieve the current playthrough
-router.get("/playthroughs/:id", async (req, res, next) => {
+router.get("/plays/:id", async (req, res, next) => {
   try {
     const id = Number(req.params.id);
 
@@ -38,7 +38,7 @@ router.get("/playthroughs/:id", async (req, res, next) => {
 });
 
 // Make a choice and move to the next scene
-router.post("/playthroughs/:id/choices", async (req, res, next) => {
+router.post("/plays/:id/choices", async (req, res, next) => {  
   try {
     const id = Number(req.params.id);
     const { choiceId } = req.body ?? {};
@@ -119,10 +119,9 @@ router.post("/playthroughs/:id/choices", async (req, res, next) => {
 });
 
 // Start a new playthrough
-router.post("/stories/:storyId/playthroughs", async (req, res, next) => {
+router.post("/plays", async (req, res, next) => {
   try {
-    const storyId = Number(req.params.storyId);
-
+    const { storyId } = req.body ?? {};
     if (!Number.isSafeInteger(storyId) || storyId <= 0) {
       return res.status(400).json({
         error: "Invalid story ID",
