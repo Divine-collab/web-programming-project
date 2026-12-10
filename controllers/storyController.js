@@ -1,4 +1,5 @@
 import * as storyService from "../services/storyService.js";
+import { publish } from "../services/storyService.js";
 
 // Convert and validate an ID from the URL.
 function parseId(value) {
@@ -102,6 +103,24 @@ export async function deleteStory(req, res, next) {
 
     res.status(204).end();
   } catch (error) {
+    next(error);
+  }
+}
+
+export async function publishStory(req, res, next) {
+  try {
+    const id = parseId(req.params.id);
+    const story = await publish(id);
+
+    res.status(200).json(story);
+  } catch (error) {
+    if (error.details) {
+      return res.status(409).json({
+        error: "this story cannot be published",
+        details: error.details,
+      });
+    }
+
     next(error);
   }
 }

@@ -1,52 +1,31 @@
-function createError(message, status) {
-  const error = new Error(message);
-  error.status = status;
-  return error;
-}
 
-/**
- * Validates the graph of scenes before a story can be published.
- *
- * Expected choice format:
- * {
- *   fromSceneId: number,
- *   toSceneId: number
- * }
- *
- * We will adapt the database query to Divine's actual Choice model
- * when that model is integrated.
- */
 export function validateStoryGraph(story, scenes, choices) {
   const details = {
     unreachable: [],
     deadEnds: [],
   };
 
-  if (!story.startSceneId) {
-    return {
-      valid: false,
-      details: {
-        ...details,
-        error: "The story must have a starting scene.",
-      },
-    };
-  }
-
   const sceneIds = new Set(scenes.map((scene) => scene.id));
 
-  if (!sceneIds.has(story.startSceneId)) {
+  // Check that a starting scene exists and belongs to this story.
+  if (!story.startSceneId || !sceneIds.has(story.startSceneId)) {
     return {
       valid: false,
-      details: {
-        ...details,
-        error: "The starting scene must belong to this story.",
-      },
+      details,
+      error: "The story must have a valid starting scene.",
     };
   }
 
-  // Find scenes that are not endings and have no outgoing choices.
+  // Keep only choices connecting scenes within this story.
+  const validChoices = choices.filter(
+    (choice) =>
+      sceneIds.has(choice.fromSceneId) &&
+      sceneIds.has(choice.toSceneId)
+  );
+
+  // Check for non-ending scenes without outgoing choices.
   for (const scene of scenes) {
-    const hasOutgoingChoice = choices.some(
+    const hasOutgoingChoice = validChoices.some(
       (choice) => choice.fromSceneId === scene.id
     );
 
@@ -58,32 +37,25 @@ export function validateStoryGraph(story, scenes, choices) {
     }
   }
 
-  // Build a graph using only choices whose destination is in this story.
+  // Build the story graph.
   const graph = new Map();
 
   for (const scene of scenes) {
     graph.set(scene.id, []);
   }
 
-  for (const choice of choices) {
-    if (
-      graph.has(choice.fromSceneId) &&
-      graph.has(choice.toSceneId)
-    ) {
-      graph.get(choice.fromSceneId).push(choice.toSceneId);
-    }
+  for (const choice of validChoices) {
+    graph.get(choice.fromSceneId).push(choice.toSceneId);
   }
 
-  // Traverse the graph starting from the story's starting scene.
+  // Traverse the graph from the starting scene.
   const visited = new Set();
   const stack = [story.startSceneId];
 
   while (stack.length > 0) {
     const currentId = stack.pop();
 
-    if (visited.has(currentId)) {
-      continue;
-    }
+    if (visited.has(currentId)) continue;
 
     visited.add(currentId);
 
@@ -94,7 +66,7 @@ export function validateStoryGraph(story, scenes, choices) {
     }
   }
 
-  // Any scene not visited is unreachable.
+  // Find unreachable scenes.
   for (const scene of scenes) {
     if (!visited.has(scene.id)) {
       details.unreachable.push({

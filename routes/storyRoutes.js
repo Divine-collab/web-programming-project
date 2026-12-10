@@ -6,6 +6,7 @@ import {
   getStoryById,
   updateStory,
   deleteStory,
+  publishStory,
 } from "../controllers/storyController.js";
 
 import {
@@ -20,6 +21,7 @@ router.get("/", getAllStories);
 
 // POST /api/stories
 router.post("/", createStory);
+router.post("/:id/publish", publishStory);
 
 // GET /api/stories/:id
 router.get("/:id", getStoryById);

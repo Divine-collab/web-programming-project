@@ -1,4 +1,5 @@
 import { prisma } from "../db.js";
+import { validateStoryGraph } from "./storyValidation.js";
 
 // Create a standard error with an HTTP status.
 function createError(message, status) {
@@ -18,10 +19,7 @@ export async function findAll({ published, q, page, perPage }) {
   }
 
   if (q) {
-    where.OR = [
-      { title: { contains: q } },
-      { summary: { contains: q } },
-    ];
+    where.OR = [{ title: { contains: q } }, { summary: { contains: q } }];
   }
 
   const skip = (page - 1) * perPage;
@@ -143,10 +141,7 @@ export async function update(id, data) {
       });
 
       if (!scene) {
-        throw createError(
-          "The starting scene must belong to this story.",
-          400
-        );
+        throw createError("The starting scene must belong to this story.", 400);
       }
 
       updateData.startSceneId = startSceneId;
@@ -181,5 +176,42 @@ export async function remove(id) {
 
   await prisma.story.delete({
     where: { id },
+  });
+}
+export async function publish(id) {
+  const story = await prisma.story.findUnique({
+    where: { id },
+    include: {
+      scenes: {
+        include: {
+          outgoingChoices: true,
+        },
+      },
+    },
+  });
+
+  if (!story) {
+    const error = new Error("Story not found.");
+    error.status = 404;
+    throw error;
+  }
+
+  const choices = story.scenes.flatMap((scene) => scene.outgoingChoices);
+
+  const validation = validateStoryGraph(story, story.scenes, choices);
+
+  if (!validation.valid) {
+    const error = new Error("This story cannot be published.");
+    error.status = 409;
+    error.details = {
+  ...validation.details,
+  ...(validation.error ? { error: validation.error } : {}),
+    };
+    throw error;
+  }
+
+  return prisma.story.update({
+    where: { id },
+    data: { published: true },
   });
 }
