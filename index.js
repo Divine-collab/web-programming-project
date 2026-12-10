@@ -34,6 +34,9 @@ app.get("/api/health", async (req, res, next) => {
   }
 });
 
+// Serve frontend files
+app.use(express.static("public"));
+
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({
