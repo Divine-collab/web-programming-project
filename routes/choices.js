@@ -1,5 +1,6 @@
 import express from "express";
 import { prisma } from "../db.js";
+import { isSameStory } from "../utils/validation.js";
 
 const router = express.Router();
 
@@ -39,7 +40,7 @@ router.post("/scenes/:sceneId/choices", async (req, res, next) => {
     }
 
     // Rule 1: choices must stay within the same story
-    if (fromScene.storyId !== toScene.storyId) {
+    if (!isSameStory(fromScene, toScene)) {
       return res.status(400).json({
         error: "Choices cannot connect scenes from different stories",
       });
@@ -107,7 +108,7 @@ router.patch("/choices/:id", async (req, res, next) => {
     }
 
     // Rule 1: choices must stay within the same story
-    if (choice.fromScene.storyId !== toScene.storyId) {
+    if (!isSameStory(choice.fromScene, toScene)) {
       return res.status(400).json({
         error: "Choices cannot connect scenes from different stories",
       });

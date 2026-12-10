@@ -1,5 +1,6 @@
 import express from "express";
 import { prisma } from "../db.js";
+import { isLegalMove } from "../utils/validation.js";
 
 const router = express.Router();
 
@@ -77,9 +78,9 @@ router.post("/plays/:id/choices", async (req, res, next) => {
 
     // Rule 2: the choice must belong to the current scene
     if (
-      choice.fromSceneId !== playthrough.currentSceneId ||
+      !isLegalMove(playthrough, choice) ||
       choice.toScene.storyId !== playthrough.storyId
-    ) {
+   ) {
       return res.status(409).json({
         error: "Choice is not available from the current scene",
       });
