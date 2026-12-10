@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Editor - The Story Atelier</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/story.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">✦ The Story Atelier</a>
+    <p>Your creative writing workspace</p>
+  </header>
+
+  <main class="container editor-container">
+    <a class="back-link" href="/">← Back to your library</a>
+
+    <section class="panel">
+      <span class="eyebrow">YOUR CREATION</span>
+      <h1 class="editor-title">Story details</h1>
+      <p class="editor-description">Shape the world you want your readers to discover.</p>
+
+      <form id="story-form">
+        <div class="form-group">
+          <label for="story-title">Title</label>
+          <input id="story-title" type="text" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="story-summary">Summary</label>
+          <textarea id="story-summary" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="start-scene">Starting scene</label>
+          <select id="start-scene">
+            <option value="">Choose a starting scene</option>
+          </select>
+        </div>
+
+        <button type="submit" id="save-story-button">Save changes</button>
+      </form>
+
+      <p id="story-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="stories-section">
+      <div class="library-heading">
+        <div>
+          <span class="eyebrow">THE CHAPTERS</span>
+          <h2>Your scenes</h2>
+          <p>Each scene brings your story to life.</p>
+        </div>
+        <span class="decorative-star">✧</span>
+      </div>
+
+      <div id="scene-list" class="stories-grid"></div>
+
+      <p id="scene-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">A NEW CHAPTER</span>
+      <h2>Add a scene</h2>
+
+      <form id="create-scene-form">
+        <div class="form-group">
+          <label for="scene-title">Scene title</label>
+          <input id="scene-title" type="text" required maxlength="150"
+                 placeholder="The beginning...">
+        </div>
+
+        <div class="form-group">
+          <label for="scene-body">Scene content</label>
+          <textarea id="scene-body" rows="5"
+                    placeholder="Write what happens in this scene..."></textarea>
+        </div>
+
+        <label class="ending-option">
+          <input id="scene-ending" type="checkbox">
+          This is an ending scene
+        </label>
+
+        <button type="submit" id="create-scene-button">Add scene</button>
+      </form>
+    </section>
+
+    <section class="publish-panel">
+      <div>
+        <span class="eyebrow">READY FOR READERS?</span>
+        <h2>Publish your story</h2>
+        <p>We'll check that your story has a valid structure before publishing.</p>
+      </div>
+      <button id="publish-button" type="button">Publish story ✦</button>
+      <div id="publish-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>✦ Every world deserves to be told. ✦</footer>
+  </main>
+</body>
+</html>
