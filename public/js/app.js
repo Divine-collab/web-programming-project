@@ -83,38 +83,39 @@ function renderStories(stories) {
     return;
   }
 
-  storiesList.innerHTML = stories.map((story) => {
-    const title = escapeHTML(story.title);
-    const summary = escapeHTML(story.summary || "No summary provided.");
-    const sceneCount = story._count?.scenes ?? 0;
-    const published = story.published;
+  storiesList.innerHTML = stories
+    .map((story) => {
+      const title = escapeHTML(story.title);
+      const summary = escapeHTML(story.summary || "No summary provided.");
+      const sceneCount = story._count?.scenes ?? 0;
+      const published = story.published;
 
-    return `
-      <article class="story-card">
-        <h3>${title}</h3>
-        <p>${summary}</p>
-        <div class="story-meta">
-          <span>${sceneCount} scene(s)</span>
-          <span class="badge ${published ? "published" : ""}">
-            ${published ? "Published" : "Unpublished"}
-          </span>
-        </div>
-      </article>
-    `;
-  }).join("");
+      return `
+  <a class="story-card" href="/story.html?id=${story.id}">
+    <h3>${title}</h3>
+    <p>${summary}</p>
+    <div class="story-meta">
+      <span>${sceneCount} scene(s)</span>
+      <span class="badge ${published ? "published" : ""}">
+        ${published ? "Published" : "Draft"}
+      </span>
+    </div>
+    <span class="card-link">Open story →</span>
+  </a>
+`;
+    })
+    .join("");
 }
 
 function updatePagination(pagination) {
   state.page = pagination.page;
   state.totalPages = pagination.totalPages;
 
-  pageInfo.textContent =
-    `Page ${pagination.page} of ${pagination.totalPages}`;
+  pageInfo.textContent = `Page ${pagination.page} of ${pagination.totalPages}`;
 
   previousButton.disabled = pagination.page <= 1;
   nextButton.disabled =
-    pagination.totalPages === 0 ||
-    pagination.page >= pagination.totalPages;
+    pagination.totalPages === 0 || pagination.page >= pagination.totalPages;
 }
 
 createForm.addEventListener("submit", async (event) => {
