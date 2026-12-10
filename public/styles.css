@@ -29,7 +29,7 @@ body {
   font-family: 'DM Sans', sans-serif;
   background:
     linear-gradient(rgba(22, 13, 12, 0.48), rgba(22, 13, 12, 0.78)),
-    url("/images/fairy-library.webp") center / cover fixed;
+    url("/images/fairy-library.jpeg") center / cover fixed;
   line-height: 1.7;
 }
 
