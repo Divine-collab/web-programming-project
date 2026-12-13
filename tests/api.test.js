@@ -5,9 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const testDirectory = mkdtempSync(
-  join(tmpdir(), "interactive-fiction-")
-);
+const testDirectory = mkdtempSync(join(tmpdir(), "interactive-fiction-"));
 
 const databaseUrl = `file:${join(testDirectory, "test.db")}`;
 const baseUrl = "http://localhost:3002/api";
@@ -25,10 +23,10 @@ let choice;
 before(async () => {
   process.env.DATABASE_URL = databaseUrl;
 
- execSync("npx prisma7 migrate deploy", {
-  env: process.env,
-  stdio: "inherit",
-});
+  execSync("npx prisma7 migrate deploy", {
+    env: process.env,
+    stdio: "inherit",
+  });
 
   const db = await import("../db.js");
   prisma = db.prisma;
@@ -110,7 +108,7 @@ before(async () => {
       // Server is still starting
     }
 
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await new Promise((resolve) => setTimeout(resolve, 200));
   }
 
   throw new Error("Test server failed to start");
@@ -118,12 +116,8 @@ before(async () => {
 
 // Clean up after testing
 after(async () => {
-  if (
-    server &&
-    server.exitCode === null &&
-    server.signalCode === null
-  ) {
-    await new Promise(resolve => {
+  if (server && server.exitCode === null && server.signalCode === null) {
+    await new Promise((resolve) => {
       server.once("exit", resolve);
       server.kill();
     });
@@ -141,33 +135,27 @@ after(async () => {
 
 // Rule 1: Cross-story choice creation
 test("Rule 1: rejects cross-story choice creation", async () => {
-  const response = await fetch(
-    `${baseUrl}/scenes/${scene1.id}/choices`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        label: "Go to space",
-        toSceneId: scene3.id,
-      }),
-    }
-  );
+  const response = await fetch(`${baseUrl}/scenes/${scene1.id}/choices`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      label: "Go to space",
+      toSceneId: scene3.id,
+    }),
+  });
 
   assert.equal(response.status, 400);
 });
 
 // Rule 1: Cross-story choice update
 test("Rule 1: rejects cross-story choice updates", async () => {
-  const response = await fetch(
-    `${baseUrl}/choices/${choice.id}`,
-    {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        toSceneId: scene3.id,
-      }),
-    }
-  );
+  const response = await fetch(`${baseUrl}/choices/${choice.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      toSceneId: scene3.id,
+    }),
+  });
 
   assert.equal(response.status, 400);
 
@@ -199,7 +187,7 @@ test("Rule 2: rejects illegal moves without changing player position", async () 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ choiceId: choice.id }),
-    }
+    },
   );
 
   assert.equal(legalResponse.status, 200);
@@ -215,7 +203,7 @@ test("Rule 2: rejects illegal moves without changing player position", async () 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ choiceId: choice.id }),
-    }
+    },
   );
 
   assert.equal(illegalResponse.status, 409);
@@ -228,12 +216,10 @@ test("Rule 2: rejects illegal moves without changing player position", async () 
   assert.equal(savedPlaythrough.currentSceneId, scene2.id);
 });
 
-
 test("Scene deletion: rejects deletion of a starting scene", async () => {
-  const response = await fetch(
-    `${baseUrl}/scenes/${scene1.id}`,
-    { method: "DELETE" }
-  );
+  const response = await fetch(`${baseUrl}/scenes/${scene1.id}`, {
+    method: "DELETE",
+  });
 
   assert.equal(response.status, 409);
 
@@ -245,10 +231,9 @@ test("Scene deletion: rejects deletion of a starting scene", async () => {
 });
 
 test("Scene deletion: rejects deletion of a scene referenced by a choice", async () => {
-  const response = await fetch(
-    `${baseUrl}/scenes/${scene2.id}`,
-    { method: "DELETE" }
-  );
+  const response = await fetch(`${baseUrl}/scenes/${scene2.id}`, {
+    method: "DELETE",
+  });
 
   assert.equal(response.status, 409);
 
@@ -260,10 +245,9 @@ test("Scene deletion: rejects deletion of a scene referenced by a choice", async
 });
 
 test("Scene deletion: deletes an unreferenced scene", async () => {
-  const response = await fetch(
-    `${baseUrl}/scenes/${scene3.id}`,
-    { method: "DELETE" }
-  );
+  const response = await fetch(`${baseUrl}/scenes/${scene3.id}`, {
+    method: "DELETE",
+  });
 
   assert.equal(response.status, 204);
 
@@ -275,10 +259,58 @@ test("Scene deletion: deletes an unreferenced scene", async () => {
 });
 
 test("Scene deletion: returns 404 for a nonexistent scene", async () => {
-  const response = await fetch(
-    `${baseUrl}/scenes/999999`,
-    { method: "DELETE" }
-  );
+  const response = await fetch(`${baseUrl}/scenes/999999`, {
+    method: "DELETE",
+  });
+
+  assert.equal(response.status, 404);
+});
+test("Scene deletion: rejects deletion of a starting scene", async () => {
+  const response = await fetch(`${baseUrl}/scenes/${scene1.id}`, {
+    method: "DELETE",
+  });
+
+  assert.equal(response.status, 409);
+
+  const savedScene = await prisma.scene.findUnique({
+    where: { id: scene1.id },
+  });
+
+  assert.ok(savedScene);
+});
+
+test("Scene deletion: rejects deletion of a scene referenced by a choice", async () => {
+  const response = await fetch(`${baseUrl}/scenes/${scene2.id}`, {
+    method: "DELETE",
+  });
+
+  assert.equal(response.status, 409);
+
+  const savedScene = await prisma.scene.findUnique({
+    where: { id: scene2.id },
+  });
+
+  assert.ok(savedScene);
+});
+
+test("Scene deletion: deletes an unreferenced scene", async () => {
+  const response = await fetch(`${baseUrl}/scenes/${scene3.id}`, {
+    method: "DELETE",
+  });
+
+  assert.equal(response.status, 204);
+
+  const deletedScene = await prisma.scene.findUnique({
+    where: { id: scene3.id },
+  });
+
+  assert.equal(deletedScene, null);
+});
+
+test("Scene deletion: returns 404 for a nonexistent scene", async () => {
+  const response = await fetch(`${baseUrl}/scenes/999999`, {
+    method: "DELETE",
+  });
 
   assert.equal(response.status, 404);
 });
