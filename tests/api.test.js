@@ -1,7 +1,6 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawn, execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { spawn, execSync } from "node:child_process";import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -25,10 +24,10 @@ let choice;
 before(async () => {
   process.env.DATABASE_URL = databaseUrl;
 
-  execFileSync("npx", ["prisma7", "migrate", "deploy"], {
-    env: process.env,
-    stdio: "inherit",
-  });
+ execSync("npx prisma7 migrate deploy", {
+  env: process.env,
+  stdio: "inherit",
+});
 
   const db = await import("../db.js");
   prisma = db.prisma;
