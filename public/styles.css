@@ -524,3 +524,94 @@ a.story-card {
 a.story-card .card-link {
   display: inline-block;
 }
+
+.editor-section {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid rgba(126, 91, 61, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 250, 239, 0.94);
+}
+
+.editor-section h2 {
+  margin-top: 0;
+  color: var(--wine);
+}
+
+.editor-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.editor-section input,
+.editor-section textarea,
+.editor-section select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(126, 91, 61, 0.35);
+  border-radius: 6px;
+  background: #fffdf7;
+  font: inherit;
+}
+
+.editor-section textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.editor-section button {
+  width: fit-content;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--wine);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.editor-section button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.choice-card {
+  margin-top: 14px;
+}
+
+.choice-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.choice-actions button {
+  margin: 0;
+}
+
+.choice-actions .delete-choice-button {
+  background: #7d3434;
+}
+
+#choice-form h3 {
+  color: var(--wine);
+}
+
+#scene-form label,
+#choice-form label {
+  font-weight: 600;
+  color: var(--wine);
+}
+
+#scene-form .ending-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+#scene-form .ending-option input {
+  width: auto;
+}
