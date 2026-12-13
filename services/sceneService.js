@@ -126,6 +126,7 @@ export async function update(id, data) {
   });
 }
 
+
 export async function remove(id) {
   const existingScene = await prisma.scene.findUnique({
     where: { id },
@@ -135,7 +136,6 @@ export async function remove(id) {
     throw createError("Scene not found.", 404);
   }
 
-  // A scene cannot be deleted while it is used as a story's starting scene.
   const startingStory = await prisma.story.findUnique({
     where: { startSceneId: id },
   });
@@ -147,8 +147,33 @@ export async function remove(id) {
     );
   }
 
-  // Choices referencing this scene will be handled when Divine's
-  // Choice model and deletion rules are integrated.
+  const relatedChoices = await prisma.choice.count({
+    where: {
+      OR: [
+        { fromSceneId: id },
+        { toSceneId: id },
+      ],
+    },
+  });
+
+  if (relatedChoices > 0) {
+    throw createError(
+      "Cannot delete this scene while choices reference it. Delete or redirect those choices first.",
+      409
+    );
+  }
+
+  const activePlaythroughs = await prisma.playthrough.count({
+    where: { currentSceneId: id },
+  });
+
+  if (activePlaythroughs > 0) {
+    throw createError(
+      "Cannot delete this scene while a playthrough is currently using it.",
+      409
+    );
+  }
+
   await prisma.scene.delete({
     where: { id },
   });
