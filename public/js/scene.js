@@ -17,6 +17,7 @@ const sceneStatus = document.querySelector("#scene-status");
 const choiceStatus = document.querySelector("#choice-status");
 const choiceList = document.querySelector("#choice-list");
 const backToStory = document.querySelector("#back-to-story");
+const bottomBackLink = document.querySelector("#back-to-story-bottom");
 
 let currentScene = null;
 let storyScenes = [];
@@ -58,6 +59,20 @@ async function request(url, options = {}) {
   return result;
 }
 
+function updateBackLinks() {
+  if (!currentScene?.storyId) return;
+
+  const storyUrl = `/story.html?id=${currentScene.storyId}`;
+
+  if (backToStory) {
+    backToStory.href = storyUrl;
+  }
+
+  if (bottomBackLink) {
+    bottomBackLink.href = storyUrl;
+  }
+}
+
 function renderDestinations() {
   const availableScenes = storyScenes.filter(
     (scene) => scene.id !== currentScene.id
@@ -92,18 +107,10 @@ function renderChoices() {
         <h3>${escapeHTML(choice.label)}</h3>
         <p>Leads to: ${escapeHTML(destination?.title || "Unknown scene")}</p>
         <div class="choice-actions">
-          <button
-            class="edit-choice-button"
-            data-id="${choice.id}"
-            type="button"
-          >
+          <button class="edit-choice-button" data-id="${choice.id}" type="button">
             Edit
           </button>
-          <button
-            class="delete-choice-button"
-            data-id="${choice.id}"
-            type="button"
-          >
+          <button class="delete-choice-button" data-id="${choice.id}" type="button">
             Delete
           </button>
         </div>
@@ -137,7 +144,7 @@ async function loadScene() {
       throw new Error("The scene does not contain its story information.");
     }
 
-    backToStory.href = `/story.html?id=${currentScene.storyId}`;
+    updateBackLinks();
 
     titleInput.value = currentScene.title;
     bodyInput.value = currentScene.body;
@@ -179,6 +186,7 @@ sceneForm.addEventListener("submit", async (event) => {
       }),
     });
 
+    updateBackLinks();
     showMessage(sceneStatus, "Scene saved successfully.", "success");
   } catch (error) {
     showMessage(sceneStatus, error.message, "error");
@@ -212,6 +220,9 @@ choiceForm.addEventListener("submit", async (event) => {
     showMessage(choiceStatus, error.message, "error");
   } finally {
     renderDestinations();
+    createChoiceButton.disabled = storyScenes.filter(
+      (scene) => scene.id !== currentScene.id
+    ).length === 0;
   }
 });
 

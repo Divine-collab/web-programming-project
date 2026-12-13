@@ -10,10 +10,12 @@ const startSceneSelect = document.querySelector("#start-scene");
 const sceneList = document.querySelector("#scene-list");
 const sceneForm = document.querySelector("#create-scene-form");
 const publishButton = document.querySelector("#publish-button");
+const deleteStoryButton = document.querySelector("#delete-story-button");
 
 const storyStatus = document.querySelector("#story-status");
 const sceneStatus = document.querySelector("#scene-status");
 const publishStatus = document.querySelector("#publish-status");
+const deleteStoryStatus = document.querySelector("#delete-story-status");
 
 const saveStoryButton = document.querySelector("#save-story-button");
 const createSceneButton = document.querySelector("#create-scene-button");
@@ -62,6 +64,11 @@ async function loadStory() {
     showMessage(storyStatus, "Invalid story address.", "error");
     storyForm.hidden = true;
     sceneForm.hidden = true;
+
+    if (deleteStoryButton) {
+      deleteStoryButton.disabled = true;
+    }
+
     return;
   }
 
@@ -256,5 +263,31 @@ publishButton.addEventListener("click", async () => {
     publishButton.disabled = false;
   }
 });
+
+if (deleteStoryButton) {
+  deleteStoryButton.addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete "${currentStory?.title}"?\n\nAll scenes, choices and playthroughs associated with this story will also be deleted. This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    deleteStoryButton.disabled = true;
+    showMessage(deleteStoryStatus, "Deleting story...");
+
+    try {
+      await request(`/api/stories/${storyId}`, {
+        method: "DELETE",
+      });
+
+      showMessage(deleteStoryStatus, "Story deleted successfully.", "success");
+
+      window.location.assign("/");
+    } catch (error) {
+      showMessage(deleteStoryStatus, error.message, "error");
+      deleteStoryButton.disabled = false;
+    }
+  });
+}
 
 loadStory();
