@@ -1,6 +1,6 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,10 +25,10 @@ let choice;
 before(async () => {
   process.env.DATABASE_URL = databaseUrl;
 
-  execFileSync("npx", ["prisma7", "migrate", "deploy"], {
-    env: process.env,
-    stdio: "inherit",
-  });
+ execSync("npx prisma7 migrate deploy", {
+  env: process.env,
+  stdio: "inherit",
+});
 
   const db = await import("../db.js");
   prisma = db.prisma;
@@ -226,4 +226,59 @@ test("Rule 2: rejects illegal moves without changing player position", async () 
   });
 
   assert.equal(savedPlaythrough.currentSceneId, scene2.id);
+});
+
+
+test("Scene deletion: rejects deletion of a starting scene", async () => {
+  const response = await fetch(
+    `${baseUrl}/scenes/${scene1.id}`,
+    { method: "DELETE" }
+  );
+
+  assert.equal(response.status, 409);
+
+  const savedScene = await prisma.scene.findUnique({
+    where: { id: scene1.id },
+  });
+
+  assert.ok(savedScene);
+});
+
+test("Scene deletion: rejects deletion of a scene referenced by a choice", async () => {
+  const response = await fetch(
+    `${baseUrl}/scenes/${scene2.id}`,
+    { method: "DELETE" }
+  );
+
+  assert.equal(response.status, 409);
+
+  const savedScene = await prisma.scene.findUnique({
+    where: { id: scene2.id },
+  });
+
+  assert.ok(savedScene);
+});
+
+test("Scene deletion: deletes an unreferenced scene", async () => {
+  const response = await fetch(
+    `${baseUrl}/scenes/${scene3.id}`,
+    { method: "DELETE" }
+  );
+
+  assert.equal(response.status, 204);
+
+  const deletedScene = await prisma.scene.findUnique({
+    where: { id: scene3.id },
+  });
+
+  assert.equal(deletedScene, null);
+});
+
+test("Scene deletion: returns 404 for a nonexistent scene", async () => {
+  const response = await fetch(
+    `${baseUrl}/scenes/999999`,
+    { method: "DELETE" }
+  );
+
+  assert.equal(response.status, 404);
 });
