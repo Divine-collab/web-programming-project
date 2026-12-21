@@ -76,6 +76,7 @@ async function fetchStories() {
   }
 }
 
+
 function renderStories(stories) {
   if (!stories || stories.length === 0) {
     storiesList.innerHTML =
@@ -91,21 +92,34 @@ function renderStories(stories) {
       const published = story.published;
 
       return `
-  <a class="story-card" href="/story.html?id=${story.id}">
-    <h3>${title}</h3>
-    <p>${summary}</p>
-    <div class="story-meta">
-      <span>${sceneCount} scene(s)</span>
-      <span class="badge ${published ? "published" : ""}">
-        ${published ? "Published" : "Draft"}
-      </span>
-    </div>
-    <span class="card-link">Open story →</span>
-  </a>
-`;
+        <article class="story-card">
+          <h3>${title}</h3>
+          <p>${summary}</p>
+
+          <div class="story-meta">
+            <span>${sceneCount} scene(s)</span>
+            <span class="badge ${published ? "published" : ""}">
+              ${published ? "Published" : "Draft"}
+            </span>
+          </div>
+
+          <a class="card-link" href="/story.html?id=${story.id}">
+            Open story →
+          </a>
+
+          ${
+            published
+              ? `<a class="play-story-link" href="/player.html?storyId=${story.id}">
+                   Play story ✦
+                 </a>`
+              : ""
+          }
+        </article>
+      `;
     })
     .join("");
 }
+
 
 function updatePagination(pagination) {
   state.page = pagination.page;

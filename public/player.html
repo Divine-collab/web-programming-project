@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Room - The Story Atelier</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/player.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">✦ The Story Atelier</a>
+    <p>Step into another world</p>
+  </header>
+
+  <main class="container editor-container">
+    <a class="back-link" href="/">← Back to the library</a>
+
+    <section class="panel">
+      <span class="eyebrow">YOUR ADVENTURE</span>
+      <h1 id="story-title" class="editor-title">Loading your story...</h1>
+      <p class="editor-description">
+        Every choice leads somewhere. Choose carefully.
+      </p>
+    </section>
+
+    <section class="panel" id="reading-panel">
+      <span class="eyebrow">CURRENT SCENE</span>
+      <h2 id="scene-title">Preparing your adventure...</h2>
+
+      <div id="scene-body" aria-live="polite">
+        <p>Please wait while your story loads.</p>
+      </div>
+
+      <div id="choice-list" class="choice-list"></div>
+
+      <p id="player-status" class="status"
+         role="status" aria-live="polite"></p>
+
+      <div id="ending-message" hidden>
+        <span class="eyebrow">THE END</span>
+        <h2>Your journey is complete ✦</h2>
+        <p>Thank you for exploring this story.</p>
+        <a class="back-link" href="/">Return to the library</a>
+      </div>
+    </section>
+
+    <footer>✦ Your choices write the story. ✦</footer>
+  </main>
+</body>
+</html>

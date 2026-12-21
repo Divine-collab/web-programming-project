@@ -615,3 +615,75 @@ a.story-card .card-link {
 #scene-form .ending-option input {
   width: auto;
 }
+/* Reader / Player Screen */
+
+#reading-panel {
+  margin-top: 30px;
+  padding: clamp(24px, 5vw, 55px);
+}
+
+#scene-title {
+  color: var(--parchment);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  margin-top: 12px;
+}
+
+#scene-body {
+  color: var(--cream);
+  font-size: 1.05rem;
+  line-height: 2;
+  white-space: pre-wrap;
+  margin: 25px 0;
+}
+
+.choice-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.choice-button {
+  width: 100%;
+  padding: 15px 20px;
+  color: var(--parchment);
+  background: rgba(74, 32, 43, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.choice-button:hover:not(:disabled) {
+  background: var(--wine-light);
+  border-color: var(--gold);
+}
+
+.choice-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#ending-message {
+  margin-top: 35px;
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.play-story-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 16px;
+  color: var(--parchment);
+  background: var(--wine);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.play-story-link:hover {
+  background: var(--wine-light);
+}
