@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Story Atelier</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">
+      <span class="brand-symbol">✦</span>
+      The Story Atelier
+    </a>
+    <p>A quiet place for worlds waiting to be written.</p>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-image">
+        <img src="/images/fiction.jpeg" alt="An antique fairy tale book surrounded by roses and candlelight">
+      </div>
+
+      <div class="hero-content">
+        <span class="eyebrow">THE ART OF STORYTELLING</span>
+        <h1>Every story begins with a little <em>magic.</em></h1>
+        <p>
+          Build your own worlds, create unforgettable characters
+          and write stories that readers can explore.
+        </p>
+        <a href="#create-story" class="hero-link">Begin a new story <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="create-story">
+      <div class="section-title">
+        <span class="eyebrow">YOUR NEXT CREATION</span>
+        <h2>Write a new story</h2>
+        <p>Every great adventure starts with a title.</p>
+      </div>
+
+      <form id="create-story-form">
+        <div class="form-group">
+          <label for="title">Story title</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="The secret garden..."
+            required
+            maxlength="150"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="summary">A little about your story</label>
+          <textarea
+            id="summary"
+            name="summary"
+            placeholder="What world are you about to create?"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="create-button">
+          Create my story <span>✦</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="stories-section">
+      <div class="library-heading">
+        <div>
+          <span class="eyebrow">THE COLLECTION</span>
+          <h2>Your story library</h2>
+          <p>All the worlds you've started creating.</p>
+        </div>
+        <span class="decorative-star">✧</span>
+      </div>
+
+      <form id="filter-form" class="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Find a story..."
+        >
+
+        <select id="published-filter">
+          <option value="all">All stories</option>
+          <option value="true">Published</option>
+          <option value="false">Drafts</option>
+        </select>
+
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="stories-list" class="stories-grid"></div>
+
+      <div class="pagination">
+        <button id="previous-button" type="button">Previous</button>
+        <span id="page-info">Page 1</span>
+        <button id="next-button" type="button">Next</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>✦</span>
+      Every world deserves to be told.
+      <span>✦</span>
+    </footer>
+  </main>
+</body>
+</html>
