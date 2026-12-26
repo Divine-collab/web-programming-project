@@ -159,7 +159,6 @@ router.delete("/choices/:id", async (req, res, next) => {
   }
 });
 
-export default router;
 // Retrieve all choices for a scene
 router.get("/scenes/:sceneId/choices", async (req, res, next) => {
   try {
@@ -191,3 +190,5 @@ router.get("/scenes/:sceneId/choices", async (req, res, next) => {
     next(error);
   }
 });
+
+export default router;
