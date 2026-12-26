@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Scene | The Story Atelier</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/js/scene.js" defer></script>
+  </head>
+  <body class="scene-editor-page">
+    <header class="site-header editor-page-header">
+      <a class="back-link header-back-link" id="back-to-story" href="/">
+        ← Back to Story
+      </a>
+      <a class="brand" href="/">The Story Atelier</a>
+      <span class="header-spacer"></span>
+    </header>
+
+    <main class="editor-container scene-editor-container">
+      <div class="editor-intro">
+        <p class="eyebrow">THE STORY ATELIER</p>
+        <h1 class="editor-title">Edit your scene</h1>
+        <p class="editor-description">Shape this moment in your story.</p>
+      </div>
+
+      <section class="editor-section">
+        <h2>Scene details</h2>
+        <p id="scene-status" class="status" aria-live="polite">
+          Loading scene...
+        </p>
+
+        <form id="scene-form">
+          <label for="scene-title">Scene title</label>
+          <input
+            id="scene-title"
+            name="title"
+            type="text"
+            required
+            maxlength="120"
+          />
+
+          <label for="scene-body">Scene text</label>
+          <textarea id="scene-body" name="body" rows="12" required></textarea>
+
+          <label class="ending-option">
+            <input id="scene-ending" name="isEnding" type="checkbox" />
+            This is an ending scene
+          </label>
+
+          <button id="save-scene-button" type="submit">Save scene</button>
+        </form>
+      </section>
+
+      <section class="editor-section">
+        <h2>Choices</h2>
+        <p class="editor-description">Decide where readers can go next.</p>
+        <p id="choice-status" class="status" aria-live="polite"></p>
+
+        <div id="choice-list"></div>
+
+        <form id="choice-form">
+          <h3>Add a choice</h3>
+
+          <label for="choice-label">Choice text</label>
+          <input
+            id="choice-label"
+            name="label"
+            type="text"
+            required
+            maxlength="200"
+          />
+
+          <label for="choice-destination">Destination scene</label>
+          <select id="choice-destination" name="toSceneId" required>
+            <option value="">Choose a scene</option>
+          </select>
+
+          <button id="create-choice-button" type="submit">Add choice</button>
+        </form>
+      </section>
+
+      <div class="editor-bottom-navigation">
+        <a
+          class="back-link bottom-back-link"
+          id="back-to-story-bottom"
+          href="/"
+        >
+          ← Back to Story
+        </a>
+      </div>
+
+      <footer>✦ Every moment makes a story. ✦</footer>
+    </main>
+  </body>
+</html>
