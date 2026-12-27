@@ -109,6 +109,7 @@ The project was developed collaboratively by **Cindy** and **Divine**.
 - Story list and search functionality.
 - Story editor interface.
 - Scene editor interface.
+- Choice editor interface.
 - Starting scene management.
 - Publishing API and graph validation (Rule 3).
 - Pagination and filtering.
@@ -122,7 +123,6 @@ The project was developed collaboratively by **Cindy** and **Divine**.
 - Choice and Playthrough database models.
 - Choice CRUD API.
 - Playthrough API.
-- Choice editor interface.
 - Interactive player interface.
 - Navigation between scenes.
 - Cross-story choice validation (Rule 1).
