@@ -574,3 +574,6 @@ Developed as part of the Web Programming 2 course at EPITA.
 
 **Project repository:**  
 https://github.com/Divine-collab/web-programming-project
+
+**Video link:**
+https://drive.google.com/file/d/1fAwXBbRuluf4xxRjetS-UDHOGu7NwidW/view?usp=sharing
